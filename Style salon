@@ -1,620 +1,273 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Narasimha Style Salon</title>
-
-<style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #f8f5f0;
-    color: #30251f;
-}
-
-header {
-    background: #211b18;
-    color: white;
-    padding: 20px;
-    text-align: center;
-}
-
-header h1 {
-    color: #e5b875;
-    letter-spacing: 2px;
-    font-size: 28px;
-}
-
-header p {
-    margin-top: 7px;
-    color: #eee0d0;
-}
-
-nav {
-    background: #392b23;
-    padding: 13px;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-nav button {
-    background: transparent;
-    color: white;
-    border: 1px solid #d6aa70;
-    padding: 10px 15px;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-nav button:hover {
-    background: #d6aa70;
-    color: #211b18;
-}
-
-.page {
-    display: none;
-}
-
-.page.active {
-    display: block;
-}
-
-/* FRONT PAGE */
-
-.hero {
-    min-height: 480px;
-    background: linear-gradient(135deg, #211b18, #65452f);
-    color: white;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 35px 20px;
-}
-
-.hero .tagline {
-    color: #e8c18c;
-    letter-spacing: 3px;
-    margin-bottom: 15px;
-}
-
-.hero h2 {
-    font-size: 40px;
-    color: #f2d5aa;
-    margin-bottom: 15px;
-}
-
-.hero p {
-    max-width: 550px;
-    line-height: 1.7;
-    margin-bottom: 25px;
-}
-
-.main-btn {
-    background: #d6aa70;
-    color: #211b18;
-    border: none;
-    padding: 14px 25px;
-    border-radius: 6px;
-    font-weight: bold;
-    cursor: pointer;
-    font-size: 15px;
-}
-
-.main-btn:hover {
-    background: #f0c990;
-}
-
-.section {
-    max-width: 900px;
-    margin: 30px auto;
-    padding: 20px;
-    text-align: center;
-}
-
-.section h2 {
-    color: #68472f;
-    margin-bottom: 20px;
-}
-
-.services-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-    gap: 15px;
-}
-
-.service-card {
-    background: white;
-    padding: 22px 12px;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px #0001;
-}
-
-.service-card .emoji {
-    font-size: 35px;
-    margin-bottom: 10px;
-}
-
-.service-card h3 {
-    margin-bottom: 8px;
-}
-
-/* FORMS AND DASHBOARD */
-
-.container {
-    max-width: 650px;
-    margin: 25px auto;
-    padding: 25px;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 3px 15px #0001;
-}
-
-.container h2 {
-    color: #68472f;
-    margin-bottom: 20px;
-    text-align: center;
-}
-
-label {
-    display: block;
-    font-weight: bold;
-    margin-top: 12px;
-}
-
-input, select {
-    width: 100%;
-    padding: 13px;
-    margin-top: 7px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-size: 15px;
-}
-
-.container .main-btn {
-    width: 100%;
-    margin-top: 20px;
-}
-
-.booking {
-    background: #f7eee5;
-    padding: 16px;
-    margin: 15px 0;
-    border-radius: 8px;
-    line-height: 1.8;
-}
-
-.success {
-    color: green;
-    text-align: center;
-    margin: 15px 0;
-}
-
-.cancel-btn {
-    background: #a83232;
-    color: white;
-    border: none;
-    padding: 9px 14px;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-footer {
-    background: #211b18;
-    color: white;
-    text-align: center;
-    padding: 22px;
-    margin-top: 30px;
-}
-
-.small-text {
-    color: #777;
-    font-size: 13px;
-    margin-top: 12px;
-    line-height: 1.5;
-}
-
-@media(max-width: 500px) {
-    .hero h2 {
-        font-size: 30px;
-    }
-
-    .container {
-        margin: 15px;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-    <h1>NARASIMHA STYLE SALON</h1>
-    <p>Your Style, Our Priority</p>
-</header>
-
-<nav>
-    <button onclick="showPage('home')">Home</button>
-    <button onclick="showPage('booking')">Book Appointment</button>
-    <button onclick="showPage('dashboard')">Owner Dashboard</button>
-</nav>
-
-<!-- HOME PAGE -->
-
-<section id="home" class="page active">
-
-    <div class="hero">
-        <p class="tagline">WELCOME TO</p>
-
-        <h2>NARASIMHA STYLE SALON</h2>
-
-        <p>
-            Experience professional grooming and personal care.
-            Get your favourite salon service with easy online
-            appointment booking.
-        </p>
-
-        <button class="main-btn" onclick="showPage('booking')">
-            BOOK YOUR APPOINTMENT
-        </button>
-    </div>
-
-    <div class="section">
-        <h2>Our Services</h2>
-
-        <div class="services-grid">
-
-            <div class="service-card">
-                <div class="emoji">✂️</div>
-                <h3>Haircut</h3>
-                <p>₹100</p>
-            </div>
-
-            <div class="service-card">
-                <div class="emoji">🪒</div>
-                <h3>Shaving</h3>
-                <p>₹50</p>
-            </div>
-
-            <div class="service-card">
-                <div class="emoji">💆</div>
-                <h3>Oiling</h3>
-                <p>₹80</p>
-            </div>
-
-            <div class="service-card">
-                <div class="emoji">✨</div>
-                <h3>Haircut + Shaving</h3>
-                <p>₹140</p>
-            </div>
-
-        </div>
-    </div>
-
-    <div class="section">
-        <h2>Why Choose Us?</h2>
-        <p>
-            Easy appointments | Friendly service |
-            Convenient time slots
-        </p>
-    </div>
-
-</section>
-
-<!-- CUSTOMER BOOKING PAGE -->
-
-<section id="booking" class="page">
-
-    <div class="container">
-
-        <h2>Book Your Appointment</h2>
-
-        <form id="bookingForm">
-
-            <label>Customer Name</label>
-            <input type="text" id="name"
-                   placeholder="Enter your name" required>
-
-            <label>Mobile Number</label>
-            <input type="tel" id="phone"
-                   placeholder="Enter 10-digit mobile number"
-                   pattern="[0-9]{10}" maxlength="10" required>
-
-            <label>Select Service</label>
-            <select id="service" required>
-                <option value="">Choose a service</option>
-                <option value="Haircut">Haircut - ₹100</option>
-                <option value="Shaving">Shaving - ₹50</option>
-                <option value="Oiling">Oiling - ₹80</option>
-                <option value="Haircut + Shaving">
-                    Haircut + Shaving - ₹140
-                </option>
-            </select>
-
-            <label>Select Date</label>
-            <input type="date" id="date" required>
-
-            <label>Select Time Slot</label>
-            <select id="time" required>
-                <option value="">Choose a time</option>
-                <option>09:00 AM</option>
-                <option>10:00 AM</option>
-                <option>11:00 AM</option>
-                <option>12:00 PM</option>
-                <option>02:00 PM</option>
-                <option>03:00 PM</option>
-                <option>04:00 PM</option>
-                <option>05:00 PM</option>
-                <option>06:00 PM</option>
-            </select>
-
-            <label>Payment Method</label>
-            <select id="payment" required>
-                <option value="">Choose payment method</option>
-                <option value="Cash">Cash at Salon</option>
-                <option value="Online">Online Payment (Demo)</option>
-            </select>
-
-            <button class="main-btn" type="submit">
-                Confirm Booking
-            </button>
-
-        </form>
-
-        <div id="confirmation"></div>
-
-        <p class="small-text">
-            Note: Online payment is a demonstration only.
-        </p>
-
-    </div>
-
-</section>
-
-<!-- OWNER DASHBOARD -->
-
-<section id="dashboard" class="page">
-
-    <div class="container">
-
-        <h2>Salon Owner Dashboard</h2>
-
-        <h3>Customer Bookings</h3>
-
-        <div id="bookingList">
-            No bookings available yet.
-        </div>
-
-        <button class="main-btn" onclick="showPage('home')">
-            Back to Home
-        </button>
-
-    </div>
-
-</section>
-
-<footer>
-    <h3>NARASIMHA STYLE SALON</h3>
-    <p>Thank you for choosing us!</p>
-    <p>© 2026 Narasimha Style Salon</p>
-</footer>
-
-<script>
-
-// Today's date
-const today = new Date();
-
-const localToday = new Date(
-    today.getTime() - today.getTimezoneOffset() * 60000
-).toISOString().split("T")[0];
-
-document.getElementById("date").min = localToday;
-
-
-// Navigation between pages
-function showPage(page) {
-
-    document.querySelectorAll(".page").forEach(section => {
-        section.classList.remove("active");
-    });
-
-    document.getElementById(page).classList.add("active");
-
-    if (page === "dashboard") {
-        displayBookings();
-    }
-
-    window.scrollTo(0, 0);
-}
-
-
-// Service prices
-const prices = {
-    "Haircut": 100,
-    "Shaving": 50,
-    "Oiling": 80,
-    "Haircut + Shaving": 140
-};
-
-
-// Get saved bookings
-function getBookings() {
-
-    return JSON.parse(
-        localStorage.getItem("salonBookings") || "[]"
-    );
-
-}
-
-
-// Escape customer text before displaying it
-function escapeHTML(value) {
-
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
-
-}
-
-
-// Confirm customer booking
-document.getElementById("bookingForm")
-.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const name = document.getElementById("name").value.trim();
-    const phone = document.getElementById("phone").value.trim();
-    const service = document.getElementById("service").value;
-    const date = document.getElementById("date").value;
-    const time = document.getElementById("time").value;
-    const payment = document.getElementById("payment").value;
-
-    if (!/^[0-9]{10}$/.test(phone)) {
-        alert("Please enter a valid 10-digit mobile number.");
-        return;
-    }
-
-    if (date < localToday) {
-        alert("Please select today or a future date.");
-        return;
-    }
-
-    const bookings = getBookings();
-
-    const slotTaken = bookings.some(booking =>
-        booking.date === date &&
-        booking.time === time &&
-        booking.status !== "Cancelled"
-    );
-
-    if (slotTaken) {
-        alert("This slot is already booked. Please choose another.");
-        return;
-    }
-
-    const booking = {
-        id: Date.now(),
-        name: name,
-        phone: phone,
-        service: service,
-        date: date,
-        time: time,
-        payment: payment,
-        price: prices[service],
-        status: "Confirmed"
-    };
-
-    bookings.push(booking);
-
-    localStorage.setItem(
-        "salonBookings",
-        JSON.stringify(bookings)
-    );
-
-    document.getElementById("confirmation").innerHTML = `
-        <div class="booking">
-            <h3 class="success">Booking Successful!</h3>
-            <p><b>Salon:</b> Narasimha Style Salon</p>
-            <p><b>Customer:</b> ${escapeHTML(name)}</p>
-            <p><b>Service:</b> ${escapeHTML(service)}</p>
-            <p><b>Date:</b> ${escapeHTML(date)}</p>
-            <p><b>Time:</b> ${escapeHTML(time)}</p>
-            <p><b>Amount:</b> ₹${prices[service]}</p>
-            <p><b>Payment:</b> ${escapeHTML(payment)}</p>
-            <p><b>Status:</b> Confirmed</p>
-        </div>
-    `;
-
-    document.getElementById("bookingForm").reset();
-    document.getElementById("date").min = localToday;
-
-});
-
-
-// Display bookings in owner dashboard
-function displayBookings() {
-
-    const bookings = getBookings();
-
-    const list = document.getElementById("bookingList");
-
-    if (bookings.length === 0) {
-        list.innerHTML = "No bookings available yet.";
-        return;
-    }
-
-    list.innerHTML = bookings.map(booking => `
-
-        <div class="booking">
-
-            <h3>${escapeHTML(booking.name)}</h3>
-
-            <p>Phone: ${escapeHTML(booking.phone)}</p>
-            <p>Service: ${escapeHTML(booking.service)}</p>
-            <p>Date: ${escapeHTML(booking.date)}</p>
-            <p>Time: ${escapeHTML(booking.time)}</p>
-            <p>Amount: ₹${booking.price}</p>
-            <p>Payment: ${escapeHTML(booking.payment)}</p>
-            <p>Status: <b>${escapeHTML(booking.status)}</b></p>
-
-            ${booking.status !== "Cancelled" ? `
-                <button class="cancel-btn"
-                    onclick="cancelBooking(${booking.id})">
-                    Cancel Booking
-                </button>
-            ` : ""}
-
-        </div>
-
-    `).join("");
-
-}
-
-
-// Cancel booking
-function cancelBooking(id) {
-
-    if (!confirm("Are you sure you want to cancel this booking?")) {
-        return;
-    }
-
-    const bookings = getBookings();
-
-    const updatedBookings = bookings.map(booking => {
-
-        if (booking.id === id) {
-            booking.status = "Cancelled";
-        }
-
-        return booking;
-
-    });
-
-    localStorage.setItem(
-        "salonBookings",
-        JSON.stringify(updatedBookings)
-    );
-
-    displayBookings();
-
-}
-
-</script>
-
-</body>
-</html>
+
+from flask import Flask, render_template, request, jsonify
+import sqlite3
+
+app = Flask(__name__)
+DB = "salon.db"
+
+
+def get_db():
+    con = sqlite3.connect(DB)
+    con.row_factory = sqlite3.Row
+    return con
+
+
+def initialize_db():
+    con = get_db()
+    con.execute("""
+        CREATE TABLE IF NOT EXISTS services (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT UNIQUE NOT NULL,
+            price REAL NOT NULL
+        )
+    """)
+
+    con.execute("""
+        CREATE TABLE IF NOT EXISTS bookings (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            customer TEXT NOT NULL,
+            mobile TEXT NOT NULL,
+            services TEXT NOT NULL,
+            total REAL NOT NULL,
+            date TEXT NOT NULL,
+            time TEXT NOT NULL,
+            payment TEXT NOT NULL,
+            status TEXT DEFAULT 'Pending'
+        )
+    """)
+
+    con.execute("""
+        CREATE TABLE IF NOT EXISTS feedback (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            booking_id INTEGER,
+            rating TEXT NOT NULL
+        )
+    """)
+
+    count = con.execute(
+        "SELECT COUNT(*) FROM services"
+    ).fetchone()[0]
+
+    if count == 0:
+        default_services = [
+            ("Haircut", 150),
+            ("Hair Styling", 250),
+            ("Hair Wash", 100),
+            ("Facial", 500),
+            ("Hair Colouring", 700),
+            ("Beard Trimming", 100),
+            ("Head Massage", 200),
+            ("Manicure", 250)
+        ]
+
+        con.executemany(
+            "INSERT INTO services (name, price) VALUES (?, ?)",
+            default_services
+        )
+
+    con.commit()
+    con.close()
+
+
+@app.route("/")
+def home():
+    return render_template("index.html")
+
+
+@app.route("/api/services")
+def get_services():
+    con = get_db()
+    services = con.execute(
+        "SELECT * FROM services ORDER BY id"
+    ).fetchall()
+    con.close()
+
+    return jsonify([dict(s) for s in services])
+
+
+@app.route("/api/services", methods=["POST"])
+def add_service():
+    data = request.json or {}
+    name = str(data.get("name", "")).strip()
+
+    try:
+        price = float(data.get("price", 0))
+        if not name or price <= 0:
+            raise ValueError()
+    except (ValueError, TypeError):
+        return jsonify({"error": "Enter a valid name and price"}), 400
+
+    con = get_db()
+    try:
+        con.execute(
+            "INSERT INTO services (name, price) VALUES (?, ?)",
+            (name, price)
+        )
+        con.commit()
+    except sqlite3.IntegrityError:
+        con.close()
+        return jsonify({"error": "Service already exists"}), 400
+
+    con.close()
+    return jsonify({"message": "Service added"})
+
+
+@app.route("/api/services/<int:service_id>", methods=["DELETE"])
+def delete_service(service_id):
+    con = get_db()
+    con.execute(
+        "DELETE FROM services WHERE id = ?", (service_id,)
+    )
+    con.commit()
+    con.close()
+    return jsonify({"message": "Service deleted"})
+
+
+@app.route("/api/bookings", methods=["POST"])
+def create_booking():
+    data = request.json or {}
+
+    customer = str(data.get("customer", "")).strip()
+    mobile = str(data.get("mobile", "")).strip()
+    date = str(data.get("date", ""))
+    time = str(data.get("time", ""))
+    payment = str(data.get("payment", ""))
+    selected = data.get("services", [])
+
+    if not customer or not mobile.isdigit() or len(mobile) != 10:
+        return jsonify({"error": "Enter valid customer details"}), 400
+
+    if not date or not time or payment not in ["Cash", "Online"]:
+        return jsonify({"error": "Invalid booking details"}), 400
+
+    if not isinstance(selected, list) or not selected:
+        return jsonify({"error": "Select at least one service"}), 400
+
+    con = get_db()
+    placeholders = ",".join("?" for _ in selected)
+
+    if not all(isinstance(x, int) for x in selected):
+        con.close()
+        return jsonify({"error": "Invalid services"}), 400
+
+    rows = con.execute(
+        f"SELECT id, name, price FROM services WHERE id IN ({placeholders})",
+        selected
+    ).fetchall()
+
+    if len(rows) != len(set(selected)):
+        con.close()
+        return jsonify({"error": "Some services are unavailable"}), 400
+
+    total = sum(row["price"] for row in rows)
+    service_names = ", ".join(row["name"] for row in rows)
+
+    cursor = con.execute("""
+        INSERT INTO bookings
+        (customer, mobile, services, total, date, time, payment)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+    """, (
+        customer, mobile, service_names,
+        total, date, time, payment
+    ))
+
+    booking_id = cursor.lastrowid
+    con.commit()
+    con.close()
+
+    return jsonify({
+        "message": "Booking submitted successfully",
+        "booking_id": booking_id,
+        "total": total
+    })
+
+
+@app.route("/api/bookings")
+def get_bookings():
+    con = get_db()
+    bookings = con.execute(
+        "SELECT * FROM bookings ORDER BY id DESC"
+    ).fetchall()
+    con.close()
+
+    return jsonify([dict(b) for b in bookings])
+
+
+@app.route("/api/bookings/<int:booking_id>", methods=["PATCH"])
+def update_booking(booking_id):
+    data = request.json or {}
+    status = data.get("status")
+
+    if status not in ["Pending", "Accepted", "Rejected"]:
+        return jsonify({"error": "Invalid status"}), 400
+
+    con = get_db()
+    con.execute(
+        "UPDATE bookings SET status = ? WHERE id = ?",
+        (status, booking_id)
+    )
+    con.commit()
+    con.close()
+
+    return jsonify({"message": "Booking status updated"})
+
+
+@app.route("/api/feedback", methods=["POST"])
+def save_feedback():
+    data = request.json or {}
+    booking_id = data.get("booking_id")
+    rating = data.get("rating")
+
+    if rating not in [
+        "Excellent", "Good", "Average", "Needs Improvement"
+    ]:
+        return jsonify({"error": "Invalid feedback"}), 400
+
+    con = get_db()
+    booking = con.execute(
+        "SELECT id FROM bookings WHERE id = ?", (booking_id,)
+    ).fetchone()
+
+    if not booking:
+        con.close()
+        return jsonify({"error": "Booking not found"}), 404
+
+    con.execute(
+        "INSERT INTO feedback (booking_id, rating) VALUES (?, ?)",
+        (booking_id, rating)
+    )
+    con.commit()
+    con.close()
+
+    return jsonify({"message": "Thank you for your feedback"})
+
+
+@app.route("/api/dashboard")
+def dashboard():
+    con = get_db()
+
+    count = con.execute(
+        "SELECT COUNT(*) FROM bookings"
+    ).fetchone()[0]
+
+    earnings = con.execute(
+        "SELECT COALESCE(SUM(total), 0) FROM bookings "
+        "WHERE status = 'Accepted'"
+    ).fetchone()[0]
+
+    feedback = con.execute(
+        "SELECT COUNT(*) FROM feedback"
+    ).fetchone()[0]
+
+    con.close()
+
+    return jsonify({
+        "bookings": count,
+        "earnings": earnings,
+        "feedback": feedback
+    })
+
+
+if __name__ == "__main__":
+    initialize_db()
+    app.run(debug=True)
